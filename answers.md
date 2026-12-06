@@ -34,3 +34,48 @@ Task 4 - DORA metrics and the Three Ways
 
 (b) An automated test that fails a push within minutes = Feedback (the second way). A blameless review after an outage = Continual learning (the third way). Releasing small changes every day instead of one big release every quarter = Flow (the first way).
 
+Part 2 Task 1
+Output:
+muhammad@Zain-PC:~$ mkdir -p ~/assignment/linux/data/reports
+muhammad@Zain-PC:~$ mkdir -p ~/assignment/linux/data/archive
+muhammad@Zain-PC:~$ ls -R ~/assignment/linux
+/home/muhammad/assignment/linux:
+data  report.txt  run.sh
+
+/home/muhammad/assignment/linux/data:
+archive  reports
+
+/home/muhammad/assignment/linux/data/archive:
+
+/home/muhammad/assignment/linux/data/reports:
+muhammad@Zain-PC:~$ 
+
+
+Part 2 Task 1
+Explanation:
+
+The mkdir -p option creates the whole path, including any missing parent directories, and does not give an error if a directory already exists. ls -R lists the contents recursively, so the output shows the data directory containing the reports and archive directories.
+
+Part 2 Task 1
+Output:
+
+muhammad@Zain-PC:~$ cd ~/assignment/linux
+muhammad@Zain-PC:~/assignment/linux$ touch report.txt run.sh
+muhammad@Zain-PC:~/assignment/linux$ chmod 640 report.txt
+muhammad@Zain-PC:~/assignment/linux$ chmod 754 run.sh
+muhammad@Zain-PC:~/assignment/linux$ ls -l
+total 4
+drwxrwxr-x 4 muhammad muhammad 4096 Nov 29 19:53 data
+-rw-r----- 1 muhammad muhammad    0 Dec  6 16:19 report.txt
+-rwxr-xr-- 1 muhammad muhammad    0 Dec  6 16:19 run.sh
+muhammad@Zain-PC:~/assignment/linux$ 
+
+Part 2 Task 2
+Explanation:
+
+eport.txt: I used 640 (rw-r-----). The owner (6 = 4+2) can read and write the file, the group (4) can only read it, and others (0) have no access at all.
+run.sh: I used 754 (rwxr-xr--). The owner (7 = 4+2+1) can read, write and execute the script, the group (5 = 4+1) can read and execute it but not change it, and others (4) can only read it.
+In numeric chmod, read = 4, write = 2 and execute = 1, and the three digits are for owner, group and others in that order.
+
+
+
