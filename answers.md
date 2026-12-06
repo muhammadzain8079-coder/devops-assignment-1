@@ -78,4 +78,265 @@ run.sh: I used 754 (rwxr-xr--). The owner (7 = 4+2+1) can read, write and execut
 In numeric chmod, read = 4, write = 2 and execute = 1, and the three digits are for owner, group and others in that order.
 
 
+Part 2 Task 3
+Output:
+
+muhammad@Zain-PC:~/assignment/linux$ cd ~/assignment/linux
+muhammad@Zain-PC:~/assignment/linux$ printf 'INFO start\nERROR disk full\nINFO user login\nWARN slow response\nERROR timeout\nINFO user logout\nERROR disk full\nINFO backup done\nWARN memory high\nERROR timeout\nINFO restart\nERROR disk full\n' > server.log
+muhammad@Zain-PC:~/assignment/linux$ cat server.log
+INFO start
+ERROR disk full
+INFO user login
+WARN slow response
+ERROR timeout
+INFO user logout
+ERROR disk full
+INFO backup done
+WARN memory high
+ERROR timeout
+INFO restart
+ERROR disk full
+muhammad@Zain-PC:~/assignment/linux$ grep ERROR server.log | wc -l
+5
+muhammad@Zain-PC:~/assignment/linux$ grep WARN server.log | wc -l
+2
+muhammad@Zain-PC:~/assignment/linux$ grep ERROR server.log | grep disk
+ERROR disk full
+ERROR disk full
+ERROR disk full
+muhammad@Zain-PC:~/assignment/linux$ 
+
+
+Part 2 Task 3
+Explanation:
+
+Lines containing ERROR: 5. Lines containing WARN: 2. Lines containing both ERROR and disk: 3 (ERROR disk full appears three times).
+grep ERROR server.log selects the matching lines, and the pipe (|) sends that output to wc -l, which counts the lines. For lines with both words, I piped the first grep into a second grep for disk.
+
+
+Part 2 Task 4
+Output:
+
+muhammad@Zain-PC:~/assignment/linux$ sleep 600 &
+[1] 8041
+muhammad@Zain-PC:~/assignment/linux$ ps aux | grep "[s]leep 600"
+muhammad    8041  0.0  0.1  16112  7564 pts/0    S    16:24   0:00 sleep 600
+muhammad@Zain-PC:~/assignment/linux$ kill <PID>
+bash: syntax error near unexpected token `newline'
+muhammad@Zain-PC:~/assignment/linux$ kill 8041
+[1]+  Terminated                 sleep 600
+muhammad@Zain-PC:~/assignment/linux$ ps aux | grep "[s]leep 600"
+muhammad@Zain-PC:~/assignment/linux$ sleep 600 &
+[1] 8065
+muhammad@Zain-PC:~/assignment/linux$ ps aux | grep "[s]leep 600"
+muhammad    8065  0.0  0.1  16112  7696 pts/0    S    16:25   0:00 sleep 600
+muhammad@Zain-PC:~/assignment/linux$ kill -9 8065
+[1]+  Killed                     sleep 600
+muhammad@Zain-PC:~/assignment/linux$ ps aux | grep "[s]leep 600"
+muhammad@Zain-PC:~/assignment/linux$ 
+
+
+Part 2 Task 4
+Explanation:
+
+A plain kill sends SIGTERM (signal 15), which asks the process to terminate. The process can catch it, clean up (close files, save data) and exit normally, so I try it first. kill -9 sends SIGKILL (signal 9), which the kernel applies immediately and which the process cannot catch or ignore, so there is no cleanup. I use kill -9 only as a last resort when a process is frozen and does not respond to a normal kill.
+
+Part 2 Task 5
+Output:
+
+muhammad@Zain-PC:~/assignment/linux$ whoami
+muhammad
+muhammad@Zain-PC:~/assignment/linux$ groups
+muhammad adm cdrom sudo dip plugdev users lpadmin lxd
+muhammad@Zain-PC:~/assignment/linux$ sudo apt update
+[sudo: authenticate] Password: 
+
+
+Part 2 Task 5
+Explanation:
+
+sudo gives administrator rights to one command only, and then I am back to a normal user. It is safer than staying logged in as root because a typing mistake (for example a wrong rm -rf) as root can destroy the whole system, there is no protection or confirmation, and nothing records who did what. With sudo, privileged actions are deliberate, limited to single commands and are logged, so mistakes and misuse are much less likely.
+
+Part 3 Task 1
+Output:
+
+muhammad@Zain-PC:~$ mkdir devops-assignment-1
+mkdir: devops-assignment-1: File exists
+muhammad@Zain-PC:~$ cd devops-assignment-1
+muhammad@Zain-PC:~/devops-assignment-1$ git init -b main
+warning: re-init: ignored --initial-branch=main
+Reinitialized existing Git repository in /home/muhammad/devops-assignment-1/.git/
+muhammad@Zain-PC:~/devops-assignment-1$ git config user.name "Muhammad Zain"
+muhammad@Zain-PC:~/devops-assignment-1$ git config user.email "muhammadzain8079@gmail.com"
+muhammad@Zain-PC:~/devops-assignment-1$ git config user.name
+Muhammad Zain
+muhammad@Zain-PC:~/devops-assignment-1$ git config user.email
+muhammadzain8079@gmail.com
+muhammad@Zain-PC:~/devops-assignment-1$ 
+
+
+Part 3 Task 1
+Explanation:
+
+I created the folder devops-assignment-1 and ran git init, which turns it into a Git repository by creating the hidden .git folder where the history is stored. I then set my name and email with git config so that every commit records who made it. Running git config user.name and git config user.email without a value prints the saved settings.
+
+
+Part 3 Task 2
+Output:
+
+muhammad@Zain-PC:~/devops-assignment-1$ mkdir tmp
+mkdir: tmp: File exists
+muhammad@Zain-PC:~/devops-assignment-1$ echo "temporary data" > tmp/temp.txt
+muhammad@Zain-PC:~/devops-assignment-1$ echo "SECRET=123" > .env
+muhammad@Zain-PC:~/devops-assignment-1$ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   answers.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	screenshots/p2t1.png
+
+no changes added to commit (use "git add" and/or "git commit -a")
+muhammad@Zain-PC:~/devops-assignment-1$ git add .
+muhammad@Zain-PC:~/devops-assignment-1$ git commit -m "Initial commit: add README, answers and .gitignore"
+[main dcc730d] Initial commit: add README, answers and .gitignore
+ 2 files changed, 45 insertions(+)
+ create mode 100644 screenshots/p2t1.png
+muhammad@Zain-PC:~/devops-assignment-1$ git status
+On branch main
+nothing to commit, working tree clean
+muhammad@Zain-PC:~/devops-assignment-1$ 
+
+Part 3 Task 2
+Explanation:
+
+The .gitignore file contains the patterns *.log, tmp/ and .env, so Git does not track server.log, the tmp/ folder or the .env file, and they do not appear in git status. This is important because .env usually holds secrets such as passwords and API keys that must never be pushed to GitHub, and log or temporary files only clutter the repository. I then staged the remaining files with git add . and saved them with a meaningful commit message.
+
+Part 3 Task 3
+Output:
+
+muhammad@Zain-PC:~/devops-assignment-1$ echo "# DevOps Assignment 1" > README.md
+muhammad@Zain-PC:~/devops-assignment-1$ echo "Name: Muhammad Zain  | S-ID: 65343 | Course: DEVOPS" >> README.md
+muhammad@Zain-PC:~/devops-assignment-1$ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+	modified:   answers.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+muhammad@Zain-PC:~/devops-assignment-1$ git add README.md
+muhammad@Zain-PC:~/devops-assignment-1$ git status
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   README.md
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   answers.md
+
+muhammad@Zain-PC:~/devops-assignment-1$ git commit -m "Update README with name, roll number and section"
+[main 4452612] Update README with name, roll number and section
+ 1 file changed, 2 insertions(+)
+muhammad@Zain-PC:~/devops-assignment-1$ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   answers.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+muhammad@Zain-PC:~/devops-assignment-1$ 
+
+
+
+Part 3 Task 3
+Explanation:
+
+After editing README.md and before git add, git status shows "Changes not staged for commit": the change is only in the working directory.
+After git add README.md, git status shows "Changes to be committed": the change is now in the staging area (index).
+After git commit, git status shows "nothing to commit, working tree clean": the change is saved in the repository (local history).
+
+Part 3 Task 4
+Output
+
+uhammad@Zain-PC:~/devops-assignment-1$ ssh -T git@github.com
+git@github.com: Permission denied (publickey).
+muhammad@Zain-PC:~/devops-assignment-1$ ls ~/.ssh
+authorized_keys  id_ed25519  id_ed25519.pub  known_hosts  known_hosts.old
+muhammad@Zain-PC:~/devops-assignment-1$ cat ~/.ssh/id_ed25519.pub
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDU3FFktFNEChXs3VZvVJmCRIAGEExYUVdVOsYMkWe+4 muhammadzain8079@gmail.com
+muhammad@Zain-PC:~/devops-assignment-1$ ssh -T git@github.com
+Hi muhammadzain8079-coder! You've successfully authenticated, but GitHub does not provide shell access.
+muhammad@Zain-PC:~/devops-assignment-1$ git remote -v
+origin	git@github.com:muhammadzain8079-coder/devops-assignment-1.git (fetch)
+origin	git@github.com:muhammadzain8079-coder/devops-assignment-1.git (push)
+muhammad@Zain-PC:~/devops-assignment-1$ git log --oneline
+
+muhammad@Zain-PC:~/devops-assignment-1$ git push -u origin main
+Enumerating objects: 18, done.
+Counting objects: 100% (18/18), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (16/16), done.
+Writing objects: 100% (18/18), 539.05 KiB | 1.95 MiB/s, done.
+Total 18 (delta 4), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (4/4), done.
+To github.com:muhammadzain8079-coder/devops-assignment-1.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+muhammad@Zain-PC:~/devops-assignment-1$ 
+
+Part 3 Task 4
+Explanation:
+
+I created an empty public repository named devops-assignment-1 on GitHub (without a README, .gitignore or license), added it as the remote called origin using its SSH URL, and pushed my local main branch with git push -u origin main. The -u option links local main to origin/main so later I can use plain git push and git pull. git remote -v shows the fetch and push URLs of origin, and git log --oneline shows my commit history with at least four commits.
+
+Part 4 Task 1
+Output:
+
+uhammad@Zain-PC:~/devops-assignment-1$ git switch -c add-notes
+Switched to a new branch 'add-notes'
+muhammad@Zain-PC:~/devops-assignment-1$ echo "# Notes" > notes.md
+muhammad@Zain-PC:~/devops-assignment-1$ git add notes.md
+muhammad@Zain-PC:~/devops-assignment-1$ git commit -m "Add notes.md"
+[add-notes 1c17e91] Add notes.md
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.md
+muhammad@Zain-PC:~/devops-assignment-1$ echo "- Small commits make debugging easier" >> notes.md
+muhammad@Zain-PC:~/devops-assignment-1$ git add notes.md
+muhammad@Zain-PC:~/devops-assignment-1$ git commit -m "Edit notes.md with first note"
+[add-notes 89ae02a] Edit notes.md with first note
+ 1 file changed, 1 insertion(+)
+muhammad@Zain-PC:~/devops-assignment-1$ git switch main
+M	answers.md
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+muhammad@Zain-PC:~/devops-assignment-1$ git merge add-notes
+Updating 4452612..89ae02a
+Fast-forward
+ notes.md | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 notes.md
+muhammad@Zain-PC:~/devops-assignment-1$ git branch -d add-notes
+Deleted branch add-notes (was 89ae02a).
+muhammad@Zain-PC:~/devops-assignment-1$ git log --oneline --graph
+* 89ae02a (HEAD -> main) Edit notes.md with first note
+* 1c17e91 Add notes.md
+* 4452612 (origin/main) Update README with name, roll number and section
+* dcc730d Initial commit: add README, answers and .gitignore
+* 7652907 Part 1: add DevOps concepts answers
+* 0dd6928 Initial commit: add README, answers and gitignore
+muhammad@Zain-PC:~/devops-assignment-1$ 
+
+Part 4 Task 1
+Explanation:
+
+Yes, the merge was a fast-forward. After I created add-notes, no new commits were made on main, so main was simply behind add-notes on the same straight line of history. Git did not need to combine two different histories or create a merge commit; it just moved the main pointer forward to the latest commit of add-notes.
+
 
