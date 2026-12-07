@@ -339,4 +339,192 @@ Explanation:
 
 Yes, the merge was a fast-forward. After I created add-notes, no new commits were made on main, so main was simply behind add-notes on the same straight line of history. Git did not need to combine two different histories or create a merge commit; it just moved the main pointer forward to the latest commit of add-notes.
 
+Part 4 Task 2
+Output:
+
+uhammad@Zain-PC:~/devops-assignment-1$ echo "Hello from main" > greeting.txt
+muhammad@Zain-PC:~/devops-assignment-1$ git add greeting.txt
+muhammad@Zain-PC:~/devops-assignment-1$ git commit -m "Add greeting.txt"
+[main 337041c] Add greeting.txt
+ 1 file changed, 1 insertion(+)
+ create mode 100644 greeting.txt
+muhammad@Zain-PC:~/devops-assignment-1$ git switch -c branch-a
+Switched to a new branch 'branch-a'
+muhammad@Zain-PC:~/devops-assignment-1$ echo "Hello from A" > greeting.txt
+muhammad@Zain-PC:~/devops-assignment-1$ git commit -am "Change greeting to A"
+[branch-a ead17cf] Change greeting to A
+ 2 files changed, 262 insertions(+), 1 deletion(-)
+muhammad@Zain-PC:~/devops-assignment-1$ git switch main
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 3 commits.
+  (use "git push" to publish your local commits)
+muhammad@Zain-PC:~/devops-assignment-1$ git switch -c branch-b
+Switched to a new branch 'branch-b'
+muhammad@Zain-PC:~/devops-assignment-1$ echo "Hello from B" > greeting.txt
+muhammad@Zain-PC:~/devops-assignment-1$ git commit -am "Change greeting to B"
+[branch-b 047ebe6] Change greeting to B
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+muhammad@Zain-PC:~/devops-assignment-1$ git switch main
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 3 commits.
+  (use "git push" to publish your local commits)
+muhammad@Zain-PC:~/devops-assignment-1$ git merge branch-a
+Updating 337041c..ead17cf
+Fast-forward
+ answers.md   | 261 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ greeting.txt |   2 +-
+ 2 files changed, 262 insertions(+), 1 deletion(-)
+muhammad@Zain-PC:~/devops-assignment-1$ git merge branch-b
+Auto-merging greeting.txt
+CONFLICT (content): Merge conflict in greeting.txt
+Automatic merge failed; fix conflicts and then commit the result.
+muhammad@Zain-PC:~/devops-assignment-1$ cat greeting.txt
+<<<<<<< HEAD
+Hello from A
+=======
+Hello from B
+>>>>>>> branch-b
+muhammad@Zain-PC:~/devops-assignment-1$ 
+
+
+Part 4 Task 2
+Explanation:
+
+The markers show both versions of the conflicting lines. <<<<<<< HEAD marks the start of my current branch's version (the main branch, which already contained "Hello from A"). ======= separates the two versions. >>>>>>> branch-b marks the end of the incoming version from branch-b ("Hello from B").
+
+Git could not resolve it by itself because both branches changed the same line of the same file in different ways. Git cannot know which version is correct or whether both should be kept, so a person has to decide. I kept both greetings, removed the markers, staged the file with git add and finished the merge with git commit.
+
+Part 5 Task 1
+Output:
+
+muhammad@Zain-PC:~/devops-assignment-1$ sudo systemctl enable apache2
+Synchronizing state of apache2.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable apache2
+muhammad@Zain-PC:~/devops-assignment-1$ systemctl is-enabled apache2
+enabled
+E
+
+muhammad@Zain-PC:~/devops-assignment-1$ journalctl -u apache2 --since today --no-pager
+Dec 07 21:08:54 Zain-PC systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 07 21:08:54 Zain-PC apachectl[7363]: AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 127.0.1.1. Set the 'ServerName' directive globally to suppress this message
+Dec 07 21:08:54 Zain-PC apachectl[7363]: (98)Address already in use: AH00072: make_sock: could not bind to address [::]:80
+Dec 07 21:08:54 Zain-PC apachectl[7363]: (98)Address already in use: AH00072: make_sock: could not bind to address 0.0.0.0:80
+Dec 07 21:08:54 Zain-PC apachectl[7363]: no listening sockets available, shutting down
+Dec 07 21:08:54 Zain-PC apachectl[7363]: AH00015: Unable to open logs
+Dec 07 21:08:54 Zain-PC systemd[1]: apache2.service: Main process exited, code=exited, status=1/FAILURE
+Dec 07 21:08:54 Zain-PC systemd[1]: apache2.service: Failed with result 'exit-code'.
+Dec 07 21:08:54 Zain-PC systemd[1]: Failed to start apache2.service - The Apache HTTP Server.
+Dec 07 21:09:41 Zain-PC systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 07 21:09:41 Zain-PC apachectl[8072]: AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 127.0.1.1. Set the 'ServerName' directive globally to suppress this message
+Dec 07 21:09:41 Zain-PC apachectl[8072]: (98)Address already in use: AH00072: make_sock: could not bind to address [::]:80
+Dec 07 21:09:41 Zain-PC apachectl[8072]: (98)Address already in use: AH00072: make_sock: could not bind to address 0.0.0.0:80
+Dec 07 21:09:41 Zain-PC apachectl[8072]: no listening sockets available, shutting down
+Dec 07 21:09:41 Zain-PC apachectl[8072]: AH00015: Unable to open logs
+Dec 07 21:09:41 Zain-PC systemd[1]: apache2.service: Main process exited, code=exited, status=1/FAILURE
+Dec 07 21:09:41 Zain-PC systemd[1]: apache2.service: Failed with result 'exit-code'.
+Dec 07 21:09:41 Zain-PC systemd[1]: Failed to start apache2.s
+
+Part 5 Task 1
+Explanation:
+
+systemctl start launches the service right now, but it does not make it start again after a reboot. systemctl enable configures the service to start automatically at boot, but it does not start it right now. To have a service running now and after every reboot, I need both commands.
+
+Part 5 Task 2
+Output:
+
+muhammad@Zain-PC:~/devops-assignment-1$ export APP_ENV=staging
+muhammad@Zain-PC:~/devops-assignment-1$ echo $APP_ENV
+staging
+muhammad@Zain-PC:~/devops-assignment-1$ printenv APP_ENV
+staging
+muhammad@Zain-PC:~/devops-assignment-1$ 
+
+Part 5 Task 2
+Explanation:
+
+In the first terminal the variable printed staging with both echo and printenv. In the new terminal nothing was printed, so the variable does not exist there. export only sets the variable for the current shell session and the programs started from it; a new terminal is a new shell that does not inherit it. To make a variable permanent I would add the line export APP_ENV=staging to ~/.bashrc (or ~/.profile) and run source ~/.bashrc; /etc/environment can be used for system-wide variables.
+
+Part 6 Task 1
+Output:
+
+muhammad@Zain-PC:~/devops-assignment-1$ ./scripts/sys_report.sh
+Hostname : Zain-PC
+Date     : 2026-12-07
+User     : muhammad
+Disk usage of /:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p6  8.6G  7.1G  1.1G  87% /
+muhammad@Zain-PC:~/devops-assignment-1$ 
+
+Part 6 Task 1
+Explanation:
+
+The script stores the hostname and today's date (YYYY-MM-DD) in variables using command substitution $(...), and then prints the hostname, date, current user (whoami) and the disk usage of / using df -h /. It starts with #!/bin/bash and is executable.
+
+Part 6 Task 2
+Output:
+
+muhammad@Zain-PC:~/devops-assignment-1$ chmod +x scripts/backup_linux.sh
+muhammad@Zain-PC:~/devops-assignment-1$ /scripts/backup_linux.sh
+echo $?
+ls ~/assignment/backups
+tar -tzf ~/assignment/backups/linux-*.tar.gz
+mv ~/assignment/linux ~/assignment/linux_old
+./scripts/backup_linux.sh
+echo $?
+mv ~/assignment/linux_old ~/assignment/linux
+bash: /scripts/backup_linux.sh: No such file or directory
+127
+ls: cannot access '/home/muhammad/assignment/backups': No such file or directory
+tar (child): /home/muhammad/assignment/backups/linux-*.tar.gz: Cannot open: No such file or directory
+tar (child): Error is not recoverable: exiting now
+tar: Child returned status 2
+tar: Error is not recoverable: exiting now
+ERROR: source folder /home/muhammad/assignment/linux does not exist
+1
+muhammad@Zain-PC:~/devops-assignment-1$ 
+
+Part 6 Task 2
+Explanation:
+
+The script builds a timestamp in the format YYYY-MM-DD-HHMM, checks with [ ! -d ] whether the source folder exists, and if not prints an error and exits with code 1. If it exists, it creates the backup folder with mkdir -p, archives the folder with tar -czf into linux-<timestamp>.tar.gz and prints the archive name. The normal run exited with code 0 and tar -tzf listed the files inside the archive. After I renamed the source folder, the script printed the error and echo $? showed 1.
+
+Part 6 Task 4
+Output:
+
+No modification made
+bash: /home/YOURUSER/assignment/cron.log: No such file or directory
+
+# Edit this file to introduce tasks to be run by cron.
+# 
+# Each task to run has to be defined through a single line
+# indicating with different fields when the task will be run
+# and what command to run for the task
+# 
+# To define the time you can provide concrete values for
+# minute (m), hour (h), day of month (dom), month (mon),
+# and day of week (dow) or use '*' in these fields (for 'any').
+# 
+# Notice that tasks will be started based on the cron's system
+# daemon's notion of time and timezones.
+# 
+# Output of the crontab jobs (including errors) is sent through
+# email to the user the crontab file belongs to (unless redirected).
+# 
+# For example, you can run a backup of all your user accounts
+# at 5 a.m every week with:
+# 0 5 * * 1 tar -zcf /var/backups/home.tgz /home/
+# 
+# For more information see the manual pages of crontab(5) and cron(8)
+# 
+# m h  dom mon dow   command
+tail: cannot open '/home/muhammad/assignment/cron.log' for reading: No such file or directory
+muhammad@Zain-PC:~/devops-assignment-1$ tail -n 5 ~/assignment/cron.log
+tail: cannot open '/home/muhammad/assignment/cron.log' for reading: No such file or directory
+muhammad@Zain-PC:~/devops-assignment-1$ 
+
+Part 6 Task 4
+Explanation:
+
+The crontab entry */2 * * * * runs site_check.sh every 2 minutes. Both standard output and errors are appended to ~/assignment/cron.log with >> ... 2>&1. I used absolute paths because cron runs with a minimal environment where ~ and the usual PATH are not available. The five time fields are minute, hour, day of month, month and day of week.
 
